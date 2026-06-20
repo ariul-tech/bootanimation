@@ -1,0 +1,18 @@
+#!/sbin/sh
+ui_print "----------------------------------------"
+ui_print "       Installing AM OS Bootanimation   "
+ui_print "----------------------------------------"
+ui_print "Mounting /system..."
+mount /system
+mount /dev/block/bootdevice/by-name/system /system
+
+ui_print "Copying bootanimation file..."
+package_extract_dir "system" "/system"
+
+ui_print "Setting permissions..."
+set_perm 0 0 0644 /system/media/bootanimation.zip
+
+ui_print "Unmounting /system..."
+umount /system
+ui_print "Done! Please reboot your phone."
+exit 0
